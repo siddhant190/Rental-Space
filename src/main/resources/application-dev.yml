@@ -1,0 +1,74 @@
+server:
+  port: 9191
+
+spring:
+  application:
+    name: RentalSpace
+
+  #OAUTH2 Configuration
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${google-client-id}
+            client-secret: ${google-client-secret}
+            redirect-uri: "http://localhost:9191/login/oauth2/code/google"
+            scope: openid, profile, email
+          provider:
+            google:
+              authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+              token-uri: https://oauth2.googleapis.com/token
+              user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+
+  #Mongo Cloud Configuration
+  data:
+    mongodb:
+      uri: ${mongo-uri}
+#      host: localhost
+#      port: 27017
+      database: RentalSpace
+      auto-index-creation: true
+
+  #Email Configuration
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${email-id}
+    password: ${email-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  #Redis cloud Configuration
+  redis:
+    host: redis-10096.c264.ap-south-1-1.ec2.redns.redis-cloud.com
+    port: 10096
+    password: ${redis-password}
+    ssl:
+      enabled: true
+
+# Swagger Configuration
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /docs
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+# SMS Configuration
+fast2sms.api-key: ${sms-api-key}
+fast2sms.sender-id: FSTSMS
+
+# AWS S3 Configuration
+cloud:
+  aws:
+    access-key: ${AWS-access-key}
+    secret-key: ${AWS-secret-key}
+  s3:
+    bucket-name: myrentspacebucket
+    region: ap-south-1
