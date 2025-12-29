@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.Random;
 import java.util.Set;
 
@@ -26,7 +28,7 @@ public class AuthService {
     private final SMSService smsService;
     private final VerificationCodeStore otpStore;
 
-
+    @Transactional
     public void register(RegisterDTO registerDTO) {
         if (userRepo.existsByEmail(registerDTO.getEmail())) throw new ApiException("Email already registered");
         String code = generateOtp();
